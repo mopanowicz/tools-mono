@@ -1,7 +1,7 @@
 # wait-for-db
 
 ```
-mvn clean package
+./mvnw clean package
 ```
 
 ```
