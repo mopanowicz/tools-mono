@@ -18,7 +18,7 @@ public class WaitForDB {
         int count = 1;
         do {
             try {
-                System.out.println("attemtp "+ count +" of "+ n);
+                System.out.println("attempt "+ count +" of "+ n);
                 try (Connection con = DriverManager.getConnection(url, username, password)) {
                     System.out.println("success");
                     System.exit(0);
