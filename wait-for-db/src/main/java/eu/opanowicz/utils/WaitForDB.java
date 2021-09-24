@@ -10,22 +10,26 @@ public class WaitForDB {
         String password = System.getenv("datasource_password");
         String url = System.getenv("datasource_url");
         String driver = System.getenv("datasource_driver_class_name");
+
+        System.out.println("waiting as "+ username +" for "+ url +" driver "+ driver);
         Class.forName(driver);
         int n = 3;
-        int sleep = 60000;
-        int count = 0;
+        int sleep = 10000;
+        int count = 1;
         do {
             try {
+                System.out.println("attemtp "+ count +" of "+ n);
                 try (Connection con = DriverManager.getConnection(url, username, password)) {
+                    System.out.println("success");
                     System.exit(0);
                 }
             } catch (SQLException e) {
                 count++;
-                if (count < n) {
+                if (count <= n) {
                     Thread.sleep(sleep);
                 }
             }
-        } while (count < n);
+        } while (count <= n);
         System.exit(1);
     }
 }
