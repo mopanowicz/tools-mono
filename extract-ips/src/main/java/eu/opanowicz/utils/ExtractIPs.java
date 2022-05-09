@@ -40,9 +40,7 @@ public class ExtractIPs {
       while (line != null);
 
       failedIps.forEach(System.out::println);
-      System.out.println("Failed "+ failedIps.size());
-      skippedIps.forEach(System.out::println);
-      System.out.println("Skipped "+ skippedIps.size());
+      skippedIps.forEach(System.err::println);
     }
   }
 
