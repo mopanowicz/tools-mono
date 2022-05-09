@@ -1,12 +1,30 @@
-.idea/
-*.iml
-
-.gradle/
-build/
-
+#Maven
 target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
 
-.classpath
+# Eclipse
 .project
+.classpath
 .settings/
 bin/
+
+# Visual Studio Code
+.vscode
+.factorypath
+
+# OSX
+.DS_Store
+
+# Vim
+*.swp
+*.swo
+
+# patch
+*.orig
+*.rej
+
+# Local environment
+.env
