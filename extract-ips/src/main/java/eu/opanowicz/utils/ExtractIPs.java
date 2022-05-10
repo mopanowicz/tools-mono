@@ -15,7 +15,7 @@ public class ExtractIPs {
   public static void main(String[] args) throws IOException {
     String fileName = "local/failed.out";
     Pattern pattern = Pattern.compile(IPV4_REGEX);
-    Set<String> blackList = loadBlackList();
+    Set<String> blackList = loadBlackList("black.list");
     Set<String> failedIps = new LinkedHashSet<>();
     Set<String> skippedIps = new LinkedHashSet<>();
     try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
@@ -44,9 +44,9 @@ public class ExtractIPs {
     }
   }
 
-  static Set<String> loadBlackList() throws IOException {
+  static Set<String> loadBlackList(String blackListFile) throws IOException {
     Set<String> blackList = new LinkedHashSet<>();
-    try (BufferedReader reader = new BufferedReader(new FileReader("black.list"))) {
+    try (BufferedReader reader = new BufferedReader(new FileReader(blackListFile))) {
       String line;
       do {
         line = reader.readLine();
