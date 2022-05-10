@@ -1,8 +1,16 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-for i in `cat ./blocked-ips` ; do
-  firewall-cmd --permanent --add-rich-rule="rule family='ipv4' source address='$i' reject"
+SCRIPT_DIR=$(dirname "$0")
+
+function firewall_cmd() {
+  cmd="firewall-cmd $*"
+  # echo $cmd
+  `$cmd`
+}
+
+for i in $(cat $SCRIPT_DIR/block.list) ; do
+  firewall_cmd --permanent --add-rich-rule="rule family='ipv4' source address='$i' reject"
 done
 
-firewall-cmd --reload
-firewall-cmd --list-all
+firewall_cmd --reload
+firewall_cmd --list-all
