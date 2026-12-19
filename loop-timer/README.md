@@ -1,4 +1,4 @@
-# Looping Timer (`timer-ng`)
+# Looping Timer (`loop-timer`)
 
 A lightweight, single-page Angular interval timer application for running configurable repeating **activity** and **rest** cycles with live progress tracking, Web Audio cues, and haptic vibration feedback.
 
