@@ -7,6 +7,7 @@ import argparse
 import json
 import mimetypes
 import re
+import traceback
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -133,10 +134,16 @@ class ShoppingRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
         except NotFoundError as exc:
             self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
-        except Exception as exc:  # pragma: no cover - defensive fallback
+        except Exception:  # pragma: no cover - defensive fallback
+            self.log_error(
+                "Unhandled exception for %s %s:\n%s",
+                method,
+                path,
+                traceback.format_exc(),
+            )
             self._send_json(
                 HTTPStatus.INTERNAL_SERVER_ERROR,
-                {"error": f"Wewnętrzny błąd serwera: {exc}"},
+                {"error": "Wewnętrzny błąd serwera."},
             )
 
     def _handle_api(self, method: str, path: str) -> None:

@@ -103,6 +103,9 @@
       fetchOpts.headers["Content-Type"] = "application/json";
       fetchOpts.body = JSON.stringify(options.body);
     }
+    if (options.keepalive) {
+      fetchOpts.keepalive = true;
+    }
 
     const res = await fetch(path, fetchOpts);
     if (res.status === 204) {
@@ -297,7 +300,7 @@
   }
 
   // --- Notes Auto-Save ---
-  async function flushPendingNotes() {
+  async function flushPendingNotes({ keepalive = false } = {}) {
     if (notesSaveTimer !== null) {
       window.clearTimeout(notesSaveTimer);
       notesSaveTimer = null;
@@ -319,6 +322,7 @@
       const updated = await api(`/api/lists/${targetListId}`, {
         method: "PATCH",
         body: { extra_notes: textValue },
+        keepalive,
       });
       const idx = state.lists.findIndex((l) => l.id === targetListId);
       if (idx !== -1) {
@@ -2796,14 +2800,14 @@
   });
 
   window.addEventListener("beforeunload", () => {
-    if (notesDirty && notesDirtyListId != null && navigator.sendBeacon) {
-      // Fallback: flush is best-effort; synchronous PATCH isn't possible with sendBeacon,
-      // so we keep debounce short (450ms) and flush on blur/visibilitychange.
-    }
+    flushPendingNotes({ keepalive: true });
+  });
+  window.addEventListener("pagehide", () => {
+    flushPendingNotes({ keepalive: true });
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
-      flushPendingNotes();
+      flushPendingNotes({ keepalive: true });
     }
   });
 

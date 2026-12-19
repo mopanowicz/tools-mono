@@ -620,6 +620,20 @@ class TestShoppingHTTPAPI(unittest.TestCase):
         self.assertEqual(state["selections"][str(list1_id)], [])
         self.assertEqual(state["selection_variants"][str(list1_id)], {})
 
+    def test_internal_server_error_does_not_leak_exception_details(self) -> None:
+        original_get_state = self.server.db.get_state
+
+        def broken_get_state() -> dict:
+            raise RuntimeError("sqlite internal secret path /tmp/secret.db")
+
+        self.server.db.get_state = broken_get_state  # type: ignore[method-assign]
+        try:
+            status, body = self._request("GET", "/api/state")
+            self.assertEqual(status, 500)
+            self.assertEqual(body, {"error": "Wewnętrzny błąd serwera."})
+        finally:
+            self.server.db.get_state = original_get_state  # type: ignore[method-assign]
+
 
 if __name__ == "__main__":
     unittest.main()

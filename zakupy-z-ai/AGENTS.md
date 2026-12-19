@@ -62,7 +62,6 @@ Projekt nie używa zewnętrznych pakietów ani narzędzi budowania — działa w
 .
 ├── AGENTS.md           # Niniejszy dokument dla agentów
 ├── README.md           # Instrukcja uruchomienia i testów dla użytkownika
-├── requirements.md     # Pierwotne wymagania użytkownika
 ├── db.py               # Warstwa persystencji SQLite (ShoppingDB, schemat, walidacja)
 ├── server.py           # Lokalny serwer HTTP (ThreadingHTTPServer) + REST API + pliki statyczne
 ├── static/
