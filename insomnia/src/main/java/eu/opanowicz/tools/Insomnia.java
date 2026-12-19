@@ -1,4 +1,4 @@
-package eu.opanowicz.utils;
+package eu.opanowicz.tools;
 
 import java.awt.MouseInfo;
 import java.awt.Point;

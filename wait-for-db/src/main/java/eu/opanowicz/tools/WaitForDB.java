@@ -1,4 +1,4 @@
-package eu.opanowicz.utils;
+package eu.opanowicz.tools;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

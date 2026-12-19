@@ -1,4 +1,4 @@
-package eu.opanowicz.utils;
+package eu.opanowicz.tools;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
