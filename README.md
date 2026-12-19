@@ -1,45 +1,45 @@
 # tools-mono
 
-Monorepo zawierające niezależne narzędzia i małe aplikacje webowe ze wspólną historią Git.
+A monorepo containing standalone utilities and small web applications with a shared Git history.
 
-## Projekty
+## Projects
 
-| Katalog | Opis | Dokumentacja |
+| Directory | Description | Documentation |
 | :--- | :--- | :--- |
-| `block-ips/` | Skrypty powłoki (`firewall-cmd`) do blokowania i porównywania list adresów IP. | [block-ips/NOTES.md](block-ips/NOTES.md) |
-| `extract-ips/` | Narzędzie Java/Maven do wyciągania adresów IP z logów z obsługą czarnej/białej listy. | [extract-ips/NOTES.md](extract-ips/NOTES.md) |
-| `insomnia/` | Narzędzie CLI (Java/Quarkus) zapobiegające usypianiu systemu. | [insomnia/README.md](insomnia/README.md) |
-| `loop-timer/` | Aplikacja interwałowego timera (Angular + TypeScript + Vitest) z sygnalizacją dźwiękową i wibracją. | [loop-timer/README.md](loop-timer/README.md) |
-| `wait-for-db/` | Narzędzie Java/Maven (JDBC) oczekujące na dostępność bazy danych. | [wait-for-db/README.md](wait-for-db/README.md) |
-| `zakupy-z-ai/` | Lokalna aplikacja webowa (Python 3 + SQLite) do zarządzania listami zakupów domowych, sklepami i półkami. | [zakupy-z-ai/README.md](zakupy-z-ai/README.md) |
+| `block-ips/` | Shell scripts (`firewall-cmd`) for blocking and diffing IP address lists. | [block-ips/NOTES.md](block-ips/NOTES.md) |
+| `extract-ips/` | Java/Maven utility for extracting IP addresses from logs with blacklist/whitelist support. | [extract-ips/NOTES.md](extract-ips/NOTES.md) |
+| `insomnia/` | Java/Quarkus CLI utility that prevents the system from going to sleep. | [insomnia/README.md](insomnia/README.md) |
+| `loop-timer/` | Interval timer web app (Angular + TypeScript + Vitest) with audio cues and haptic feedback. | [loop-timer/README.md](loop-timer/README.md) |
+| `wait-for-db/` | Java/Maven (JDBC) utility that waits for a database to become available. | [wait-for-db/README.md](wait-for-db/README.md) |
+| `zakupy-z-ai/` | Local web app (Python 3 + SQLite) for managing household shopping lists, stores, and shelves. | [zakupy-z-ai/README.md](zakupy-z-ai/README.md) |
 
-## Konwencja commitów
+## Commit Convention
 
-Wszystkie commity w tym repozytorium stosują prefiks wskazujący projekt (dokładną nazwę podkatalogu) oraz opis zaczynający się od **małej litery**:
+All commits in this repository use a prefix identifying the project (exact subdirectory name) followed by a **lowercase** description:
 
 ```text
-<katalog>: <krótki opis w trybie rozkazującym>
+<directory>: <short imperative description>
 ```
 
-### Zasady
-- **Prefiks projektu**: używaj dokładnie nazwy podkatalogu (`block-ips`, `extract-ips`, `insomnia`, `loop-timer`, `wait-for-db`, `zakupy-z-ai`).
-- **Zmiany wspólne / przekrojowe**: dla plików w katalogu głównym lub zmian obejmujących całe repozytorium używaj prefiksu `repo:`.
-- **Jeden commit = jeden projekt**: nie mieszaj w jednym commicie niepowiązanych zmian z różnych projektów.
-- **Styl opisu**: język angielski, tryb rozkazujący, pierwsza litera po dwukropku mała, pierwsza linia do ~72 znaków. Dodatkowy kontekst (*dlaczego*) umieszczaj po pustej linii w treści commita.
+### Guidelines
+- **Project prefix**: use the exact subdirectory name (`block-ips`, `extract-ips`, `insomnia`, `loop-timer`, `wait-for-db`, `zakupy-z-ai`).
+- **Repository-wide changes**: use the `repo:` prefix for root-level files or changes spanning the entire repository.
+- **One commit = one project**: avoid mixing unrelated changes from different projects in a single commit.
+- **Message style**: English, imperative mood, lowercase first letter after the colon, subject line up to ~72 characters. Add extra context (*why*) in the commit body after a blank line.
 
-### Przykłady
+### Examples
 ```text
 zakupy-z-ai: add CSV export
 loop-timer: prevent duplicate tick on reset
 repo: add root README
 ```
 
-### Przydatne komendy Git
+### Useful Git Commands
 ```bash
-# Historia wybranego projektu
+# History of a specific project
 git log --oneline -- zakupy-z-ai/
 git log --oneline -- loop-timer/
 
-# Filtrowanie po prefiksie w opisie commita
+# Filter commits by subject prefix
 git log --oneline --grep="^loop-timer:"
 ```
