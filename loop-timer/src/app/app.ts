@@ -38,7 +38,7 @@ class Beep {
 export class App implements OnDestroy {
   repetitions = signal(30);
   activityLength = signal(45);
-  restLength = signal(45);
+  restLength = signal(40);
 
   safeRepetitions = computed(() => Math.max(1, Math.floor(Number(this.repetitions()) || 0)));
   safeActivityLength = computed(() => Math.max(1, Math.floor(Number(this.activityLength()) || 0)));
