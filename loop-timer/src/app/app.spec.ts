@@ -30,16 +30,16 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
 
-    // Default: 30 * 45 + 29 * 45 = 2655
-    expect(app.totalSeconds()).toBe(2655);
-    expect(app.remainingSeconds()).toBe(2655);
+    // Default: 30 * 45 + 29 * 40 = 2510
+    expect(app.totalSeconds()).toBe(2510);
+    expect(app.remainingSeconds()).toBe(2510);
 
     app.repetitions.set(10);
-    expect(app.totalSeconds()).toBe(10 * 45 + 9 * 45);
-    expect(app.remainingSeconds()).toBe(855);
+    expect(app.totalSeconds()).toBe(10 * 45 + 9 * 40);
+    expect(app.remainingSeconds()).toBe(810);
 
     app.activityLength.set(30);
-    expect(app.totalSeconds()).toBe(10 * 30 + 9 * 45);
+    expect(app.totalSeconds()).toBe(10 * 30 + 9 * 40);
 
     app.restLength.set(15);
     expect(app.totalSeconds()).toBe(10 * 30 + 9 * 15);

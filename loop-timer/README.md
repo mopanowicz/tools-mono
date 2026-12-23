@@ -11,7 +11,7 @@ Users configure the workout/interval loop using three numeric inputs (all inputs
 | :--- | :--- | :---: | :---: | :--- |
 | **Repetitions** | `repetitions` | `30` | `1` | Total number of activity intervals in the loop. |
 | **Activity (seconds)** | `activityLength` | `45` | `1` | Duration of each activity phase in seconds. |
-| **Rest (seconds)** | `restLength` | `45` | `0` | Duration of each rest phase between repetitions in seconds (`0` skips rest). |
+| **Rest (seconds)** | `restLength` | `40` | `0` | Duration of each rest phase between repetitions in seconds (`0` skips rest). |
 
 ### 2. Timer States & Lifecycle
 The timer operates as a four-state machine (`idle` | `activity` | `rest` | `done`) driven by a high-resolution (`25 ms`) timestamp-based interval (`Date.now()`) tracking elapsed milliseconds per phase (`phaseElapsedMs`):
