@@ -12,20 +12,43 @@ class Beep {
     if (!this.ctx) this.ctx = new Ctx();
     return this.ctx;
   }
-  private vibrate(p: number | number[]) { if ('vibrate' in navigator) navigator.vibrate(p); }
+  private vibrate(p: number | number[]) {
+    if ('vibrate' in navigator) navigator.vibrate(p);
+  }
   tone(f: number, d: number, v = 0.3, t: OscillatorType = 'sine') {
     const ctx = this.getCtx();
     if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
-    const o = ctx.createOscillator(); const g = ctx.createGain();
-    o.type = t; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
-    g.gain.setValueAtTime(v, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + d);
-    o.start(); o.stop(ctx.currentTime + d);
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = t;
+    o.frequency.value = f;
+    o.connect(g);
+    g.connect(ctx.destination);
+    g.gain.setValueAtTime(v, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + d);
+    o.start();
+    o.stop(ctx.currentTime + d);
   }
-  activityStart() { this.tone(880, 0.15); setTimeout(() => this.tone(880, 0.15), 150); this.vibrate([100, 50, 100]); }
-  restStart() { this.tone(440, 0.3); this.vibrate(200); }
-  tick() { this.tone(1000, 0.08, 0.15, 'square'); this.vibrate(30); }
-  done() { this.tone(523, 0.2); setTimeout(() => this.tone(659, 0.2), 150); setTimeout(() => this.tone(784, 0.4), 300); this.vibrate([100, 50, 100, 50, 300]); }
+  activityStart() {
+    this.tone(880, 0.15);
+    setTimeout(() => this.tone(880, 0.15), 150);
+    this.vibrate([100, 50, 100]);
+  }
+  restStart() {
+    this.tone(440, 0.3);
+    this.vibrate(200);
+  }
+  tick() {
+    this.tone(1000, 0.08, 0.15, 'square');
+    this.vibrate(30);
+  }
+  done() {
+    this.tone(523, 0.2);
+    setTimeout(() => this.tone(659, 0.2), 150);
+    setTimeout(() => this.tone(784, 0.4), 300);
+    this.vibrate([100, 50, 100, 50, 300]);
+  }
 }
 
 @Component({
@@ -33,7 +56,7 @@ class Beep {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App implements OnDestroy {
   repetitions = signal(30);
@@ -48,7 +71,9 @@ export class App implements OnDestroy {
   phase = signal<Phase>('idle');
   phaseElapsedMs = signal(0);
   running = signal(false);
-  paused = computed(() => !this.running() && (this.phase() === 'activity' || this.phase() === 'rest'));
+  paused = computed(
+    () => !this.running() && (this.phase() === 'activity' || this.phase() === 'rest'),
+  );
 
   phaseDurationMs = computed(() => {
     if (this.phase() === 'activity') return this.safeActivityLength() * 1000;
@@ -120,8 +145,16 @@ export class App implements OnDestroy {
     this.lastTickTime = Date.now();
     this.interval = setInterval(() => this.tick(), 25);
   }
-  pause() { this.running.set(false); clearInterval(this.interval); }
-  reset() { this.pause(); this.phase.set('idle'); this.phaseElapsedMs.set(0); this.currentRep.set(1); }
+  pause() {
+    this.running.set(false);
+    clearInterval(this.interval);
+  }
+  reset() {
+    this.pause();
+    this.phase.set('idle');
+    this.phaseElapsedMs.set(0);
+    this.currentRep.set(1);
+  }
 
   private startPhase(p: Phase, initialElapsedMs = 0) {
     this.phase.set(p);
@@ -164,13 +197,13 @@ export class App implements OnDestroy {
           this.finish();
           return;
         } else if (this.safeRestLength() === 0) {
-          this.currentRep.update(v => v + 1);
+          this.currentRep.update((v) => v + 1);
           this.startPhase('activity', remainingOverflow);
         } else {
           this.startPhase('rest', remainingOverflow);
         }
       } else if (this.phase() === 'rest') {
-        this.currentRep.update(v => v + 1);
+        this.currentRep.update((v) => v + 1);
         this.startPhase('activity', remainingOverflow);
       } else {
         return;
@@ -183,7 +216,9 @@ export class App implements OnDestroy {
       }
     }
   }
-  ngOnDestroy() { clearInterval(this.interval); }
+  ngOnDestroy() {
+    clearInterval(this.interval);
+  }
 
   format(s: number): string {
     const safe = Math.max(0, Math.floor(s));

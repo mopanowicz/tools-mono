@@ -140,7 +140,8 @@ describe('App', () => {
     const app = fixture.componentInstance;
     fixture.detectChanges();
 
-    const startBtn = () => fixture.nativeElement.querySelector('.controls button') as HTMLButtonElement;
+    const startBtn = () =>
+      fixture.nativeElement.querySelector('.controls button') as HTMLButtonElement;
     expect(startBtn().textContent?.trim()).toBe('Start');
 
     app.start();
